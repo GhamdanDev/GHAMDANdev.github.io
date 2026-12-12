@@ -33,17 +33,38 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
     }
     .avatar {
-      width: 56px; height: 56px;
-      display: grid; place-items: center;
+      width: 88px;
+      height: 88px;
+      display: grid;
+      place-items: center;
       border-radius: 50%;
+      overflow: hidden;
       background: var(--accent);
       color: #06121f;
-      font-weight: 700; font-size: 1.15rem;
+      font-weight: 700;
+      font-size: 1.35rem;
       margin-bottom: 1.25rem;
+      border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
     }
     h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2; letter-spacing: -.02em; }
     .role { color: var(--accent); font-weight: 600; margin-top: .35rem; }
     .hero p { color: var(--muted); margin-top: 1rem; }
+    .hero ul {
+      color: var(--muted);
+      margin-top: 1.1rem;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: .65rem;
+    }
+    .hero li strong { color: var(--text); font-weight: 600; }
     nav { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
     a {
       display: inline-flex; align-items: center; gap: .4rem;
@@ -89,26 +110,35 @@
 <body>
   <main>
     <section class="hero">
-      <div class="avatar" aria-hidden="true">GN</div>
+      <div class="avatar">
+        <img
+          src="ghamdan-avatar.webp"
+          alt="Ghamdan Nashwan"
+          width="88"
+          height="88"
+          onerror="this.remove(); this.parentElement.textContent='GN';"
+        >
+      </div>
       <h1>Ghamdan Nashwan</h1>
-    <div class="role">Software Engineer</div>
-<ul>
-  <li>
-    <strong>Systems &amp; Code:</strong> Write apps across multiple languages and
-    frameworks, keeping architecture and data structures clean enough that
-    future-me doesn't ask "who wrote this garbage?" two months later.
-  </li>
-  <li>
-    <strong>Performance &amp; Debugging:</strong> Love untangling hard problems and
-    speeding things up—because "it works on my machine" doesn't survive production.
-  </li>
-</ul>
+      <div class="role">Software Engineer</div>
+      <ul>
+        <li>
+          <strong>Systems &amp; Code:</strong> Write apps across multiple languages and
+          frameworks, keeping architecture and data structures clean enough that
+          future-me doesn't ask "who wrote this garbage?" two months later.
+        </li>
+        <li>
+          <strong>Performance &amp; Debugging:</strong> Love untangling hard problems and
+          speeding things up—because "it works on my machine" doesn't survive production.
+        </li>
+      </ul>
       <nav>
-        <a href="https://github.com/GhamdanDev">GitHub</a> 
+        <a href="https://github.com/GhamdanDev">GitHub</a>
         <a href="mailto:ghamdandev@gmail.com">Email</a>
         <a href="https://www.instagram.com/ghamdandev">Instagram</a>
+        <a href="https://www.linkedin.com/in/ghamdandev">LinkedIn</a>
       </nav>
-    </section> 
+    </section>
     <footer>© <span id="year"></span> Ghamdan Nashwan</footer>
   </main>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
